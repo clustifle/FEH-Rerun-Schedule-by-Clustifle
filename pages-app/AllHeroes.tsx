@@ -12,7 +12,7 @@ import {displayPool} from './hero-pools';
 import './AllHeroes.css';
 import {searchKey,directorySearchText,rerunMonth,rerunLabel,compareRecorded} from './directory-data';
 import {resourceBudget} from './resource-budget';
-type Hero={debut_version?:string|null;release_date?:string|null;id:string;name:string;title:string;category:string;heroic_grail?:boolean;demote?:boolean;pool?:string|null;schedule?:string;month?:string|null;updated?:string;blessing?:string|null;color:string;portrait:string|null;weapon_type?:string|null;move_type?:string|null;searchText?:string;notes?:string};
+type Hero={debut_version?:string|null;release_date?:string|null;game_origins?:number[]|null;id:string;name:string;title:string;category:string;heroic_grail?:boolean;demote?:boolean;pool?:string|null;schedule?:string;month?:string|null;updated?:string;blessing?:string|null;color:string;portrait:string|null;weapon_type?:string|null;move_type?:string|null;searchText?:string;notes?:string};
 const sortFields={title:'title',type:'category',weapon:'weapon_type',movement:'move_type'} as const;
 const colorRanks=['Red','Blue','Green','Colorless'];
 const collator=new Intl.Collator('en',{sensitivity:'base',numeric:true});
