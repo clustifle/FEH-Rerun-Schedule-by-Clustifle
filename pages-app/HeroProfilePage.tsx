@@ -31,13 +31,13 @@ export default function HeroProfilePage({hero,heroes=[],loading,error,tags,onBac
  return <main className="hero-profile-page" aria-labelledby="hero-detail-name">
   <header className="hero-page-heading"><button className="hero-page-back" aria-label="Back to previous page" onClick={onBack}/><span>Hero profile</span></header>
   {hero?<article className="hero-v4">
-   <section className="hero-v4-banner" aria-label="Hero identity">
+   <section className="hero-v4-banner" aria-label="Hero profile">
     <div className="hero-detail-portrait">{hero.portrait?<img src={portraitUrl(hero.portrait,'detail')} alt={hero.name+' portrait'}/>:<Shield size={64}/>}<span className="portrait-marks" aria-hidden="true"><span className={'hero-portrait-frame frame-'+hero.color.toLowerCase()} data-frame-color={hero.color.toLowerCase()}/></span></div>
     <div className="hero-v4-identity">
-     <p className="hero-v4-kicker">{hero.category==='Chosen Hero'?'Chosen':hero.category} hero</p>
+     <p className="hero-v4-kicker">{hero.category==='Chosen Hero'?'Chosen Hero':hero.category}</p>
      <h1 ref={heading} id="hero-detail-name" tabIndex={-1}>{hero.name}</h1>
      {hero.title&&<p className="hero-detail-title">{hero.title}</p>}
-     <ul className="hero-v4-chips" aria-label="Quick facts">
+     <ul className="hero-v4-chips" aria-label="Hero details">
       <li>{hero.weapon_type?<img src={assetUrl('weapon-types/'+hero.color.toLowerCase()+'-'+hero.weapon_type.toLowerCase()+'.webp')} alt=""/>:<img src={assetUrl('weapon-orbs/'+hero.color.toLowerCase()+'.webp')} alt=""/>}{weaponLabel(hero)}</li>
       {hero.move_type&&<li><img src={assetUrl('move-types/'+hero.move_type.toLowerCase()+'.webp')} alt=""/>{hero.move_type}</li>}
       {originsOf(hero).map(id=><li key={id}><img src={assetUrl('images/game-origins/'+originGames[id].file)} alt=""/>{originGames[id].name}</li>)}
@@ -64,11 +64,11 @@ export default function HeroProfilePage({hero,heroes=[],loading,error,tags,onBac
     <section className="hero-profile-card hero-v4-details" aria-labelledby="hero-details-heading">
      <header className="hero-profile-card-heading"><h2 id="hero-details-heading">Details</h2></header>
      <div className="hero-v4-groups">
-      <div className="hero-v4-group"><h3>Release</h3><dl>
+      <div className="hero-v4-group"><h3>In game</h3><dl>
        <div><dt>Debut version</dt><dd>{hero.debut_version||'Not recorded'}</dd></div>
        <div><dt>Release date</dt><dd>{hero.release_date||'Not recorded'}</dd></div>
       </dl></div>
-      <div className="hero-v4-group"><h3>Combat</h3><dl>
+      <div className="hero-v4-group"><h3>Battle</h3><dl>
        <div><dt>Hero type</dt><dd>{hero.category==='Chosen Hero'?'Chosen':hero.category}</dd></div>
        <div><dt>Weapon type</dt><dd>{hero.weapon_type?<><img src={assetUrl('weapon-types/'+hero.color.toLowerCase()+'-'+hero.weapon_type.toLowerCase()+'.webp')} alt="" width={24} height={24}/>{hero.color} {hero.weapon_type}</>:<><img src={assetUrl('weapon-orbs/'+hero.color.toLowerCase()+'.webp')} alt="" width={24} height={24}/>{hero.color} · Not assigned</>}</dd></div>
        <div><dt>Movement type</dt><dd>{hero.move_type?<><img src={assetUrl('move-types/'+hero.move_type.toLowerCase()+'.webp')} alt="" width={24} height={24}/>{hero.move_type}</>:'Not assigned'}</dd></div>
@@ -84,10 +84,10 @@ export default function HeroProfilePage({hero,heroes=[],loading,error,tags,onBac
      <header className="hero-profile-card-heading"><h2 id="hero-skills-heading">Skills</h2>{onEdit&&!isBeta&&<button className="secondary" aria-label="Edit Skills on this unit" onClick={()=>setSkillsEditing(true)}><Pencil size={14} aria-hidden="true"/>Edit skills</button>}</header>
      <HeroSkills key={hero.id+'-'+skillsRevision} heroId={hero.id} attuned={hero.category==="Attuned"} canEdit={!!onEdit}/>
     </section>
-    <section className="hero-profile-card hero-v4-notes" aria-labelledby="hero-note-label">
+    {hero.notes&&<section className="hero-profile-card hero-v4-notes" aria-labelledby="hero-note-label">
      <header className="hero-profile-card-heading"><h2 id="hero-note-label">Notes</h2></header>
-     <p>{hero.notes||'No notes added yet.'}</p>
-    </section>
+     <p>{hero.notes}</p>
+    </section>}
    </div>
    <V2HeroInfo hero={hero} heroes={heroes} compact/>
    <footer className="hero-detail-bottom">{updated&&!Number.isNaN(updated.getTime())&&<span>Last updated {updated.toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric',timeZone:'Asia/Bangkok'})}</span>}{!onEdit&&onRemove&&<button className="secondary" disabled={busy} onClick={onRemove}>Remove from Waitlist</button>}</footer>
