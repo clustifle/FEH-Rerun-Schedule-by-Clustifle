@@ -1,94 +1,204 @@
-/* Character dossier layout */
-.tracker .hero-profile-page .hero-v4{
-  max-width:1280px;gap:18px;padding:0 6px 24px;scrollbar-color:color-mix(in srgb,var(--realm-accent) 50%,transparent) transparent;
+/* Hero profile: natural page flow, FEH-inspired portrait dossier */
+html:has(.hero-profile-page),body:has(.hero-profile-page){
+ height:auto!important;min-height:100%!important;overflow-x:hidden!important;overflow-y:auto!important;
 }
-.tracker .hero-profile-page .hero-v4-banner{
-  position:relative;grid-template-columns:minmax(150px,190px) minmax(0,1fr) minmax(190px,220px);
-  gap:24px;padding:22px 24px;border-radius:4px 16px 4px 16px;
-  border:1px solid color-mix(in srgb,var(--realm-accent) 52%,var(--realm-line));
-  background:linear-gradient(112deg,color-mix(in srgb,var(--realm-header) 88%,#071e25),var(--realm-panel) 56%,color-mix(in srgb,var(--realm-deep) 80%,var(--realm-panel)));
-  box-shadow:0 8px 22px rgb(0 0 0 / .22);overflow:hidden;
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker:has(.hero-profile-page){
+ height:auto!important;min-height:100dvh!important;display:flex!important;flex-direction:column!important;
+ overflow:visible!important;
 }
-.tracker .hero-profile-page .hero-v4-banner::after{
-  content:"";position:absolute;inset:0 auto 0 0;width:4px;background:var(--realm-accent);opacity:.9;
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker:has(.hero-profile-page)>:is(.masthead,.beta-navigation,.newsflash){flex:none}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page{
+ display:flex;flex:1 0 auto;flex-direction:column;width:min(100%,1320px);max-width:1320px;min-height:0;
+ height:auto;margin:0 auto;padding:12px clamp(16px,3vw,36px) 40px;overflow:visible;
+ color:var(--edit-text,#fff1d5);font-family:FEHeroes,Georgia,serif;
 }
-.tracker .hero-profile-page .hero-detail-portrait{
-  width:100%;max-width:190px;aspect-ratio:1;height:auto;overflow:hidden;border-radius:6px;
-  border:1px solid color-mix(in srgb,var(--realm-accent) 55%,transparent);background:var(--realm-deep);
-  box-shadow:0 5px 16px rgb(0 0 0 / .3);
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-page-heading{
+ flex:none;margin:0 0 14px;padding:0 0 10px;grid-template-columns:46px minmax(0,1fr) 46px;
+ border-bottom:1px solid color-mix(in srgb,var(--realm-accent) 48%,var(--realm-line));
 }
-.tracker .hero-profile-page .hero-detail-portrait>img{object-fit:cover}
-.tracker .hero-profile-page .hero-v4-identity h1{font-size:clamp(30px,3vw,44px);letter-spacing:-.025em;line-height:1.05}
-.tracker .hero-profile-page .hero-v4-kicker{font-size:13px;letter-spacing:.12em;font-weight:700}
-.tracker .hero-profile-page .hero-v4-identity .hero-detail-title{font-size:19px;color:color-mix(in srgb,var(--edit-text,#fff1d5) 84%,var(--realm-accent));}
-.tracker .hero-profile-page .hero-v4-chips{gap:7px;margin-top:17px}
-.tracker .hero-profile-page .hero-v4-chips li{
-  min-height:34px;padding:4px 10px;border-radius:4px;background:color-mix(in srgb,var(--realm-deep) 50%,transparent);
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-page-heading>span{
+ min-height:40px;padding:7px 10px 9px;font-size:19px;
 }
-.tracker .hero-profile-page .hero-v4-chip-pool{border-style:solid!important}
-.tracker .hero-profile-page .hero-v4-actions{min-width:0;align-self:center}
-.tracker .hero-profile-page .hero-v4-actions .hero-profile-actions{gap:7px}
-.tracker .hero-profile-page .hero-v4-actions .hero-profile-actions button{min-height:36px}
-.tracker .hero-profile-page .hero-v4-rerun{
-  border:0;border-radius:0;border-block:1px solid color-mix(in srgb,var(--realm-accent) 62%,var(--realm-line));
-  padding:12px 16px;background:color-mix(in srgb,var(--realm-accent) 9%,var(--realm-panel));
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4{
+ display:flex;flex:0 0 auto;flex-direction:column;gap:18px;width:100%;max-width:none;min-width:0;min-height:0;
+ margin:0;padding:0 3px 30px 0;overflow:visible;overscroll-behavior:auto;scrollbar-gutter:auto;
 }
-.tracker .hero-profile-page .hero-v4-rerun h2{font-size:21px}
-.tracker .hero-profile-page .hero-v4-body{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:20px;align-items:start}
-.tracker .hero-profile-page .hero-v4-details{grid-row:span 2}
-.tracker .hero-profile-page .hero-v4-groups{gap:0}
-.tracker .hero-profile-page .hero-v4-group{padding:13px 0;border-bottom:1px solid color-mix(in srgb,var(--realm-line) 42%,transparent)}
-.tracker .hero-profile-page .hero-v4-group:last-child{border-bottom:0;padding-bottom:2px}
-.tracker .hero-profile-page .hero-v4-group h3{margin:0 0 8px;font-size:15px;letter-spacing:.025em;text-transform:none;color:var(--edit-text,#fff1d5)}
-.tracker .hero-profile-page .hero-v4-group dl>div{grid-template-columns:minmax(115px,.72fr) minmax(0,1.28fr);padding:7px 0}
-.tracker .hero-profile-page .hero-v4-group dt{font-size:14px;color:color-mix(in srgb,var(--edit-text,#fff1d5) 65%,var(--realm-accent))}
-.tracker .hero-profile-page .hero-v4-group dd{font-size:15px}
-.tracker .hero-profile-page .hero-profile-card{
-  border-radius:4px 12px 4px 12px;box-shadow:0 4px 14px rgb(0 0 0 / .15);
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-banner{
+ position:relative;display:grid;grid-template-columns:minmax(170px,220px) minmax(0,1fr) minmax(190px,225px);
+ gap:clamp(18px,2.4vw,34px);align-items:center;padding:clamp(18px,2.5vw,32px);
+ border:1px solid color-mix(in srgb,var(--realm-accent) 55%,var(--realm-line));border-radius:5px 22px 5px 22px;
+ background:linear-gradient(116deg,color-mix(in srgb,var(--realm-header) 92%,#071922),var(--realm-panel) 62%,color-mix(in srgb,var(--realm-deep) 86%,var(--realm-panel)));
+ box-shadow:0 9px 25px rgb(0 0 0 / .24);overflow:hidden;
 }
-.tracker .hero-profile-page .hero-profile-card-heading{border-bottom-color:color-mix(in srgb,var(--realm-accent) 30%,var(--realm-line));}
-.tracker .hero-profile-page .hero-profile-card-heading h2{font-size:22px}
-.tracker .hero-profile-page .hero-v4-notes p{white-space:pre-wrap;overflow-wrap:anywhere}
-.tracker .hero-profile-page .hero-detail-bottom{padding:2px 4px 8px;color:color-mix(in srgb,var(--edit-text,#fff1d5) 72%,transparent)}
-@media(max-width:1000px){
- .tracker .hero-profile-page .hero-v4-banner{grid-template-columns:150px minmax(0,1fr);gap:18px}
- .tracker .hero-profile-page .hero-v4-actions{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.8fr);align-items:center}
- .tracker .hero-profile-page .hero-v4-actions .hero-profile-actions{flex-direction:row;flex-wrap:wrap}
- .tracker .hero-profile-page .hero-v4-actions .hero-profile-actions button{width:auto}
- .tracker .hero-profile-page .hero-v4-body{grid-template-columns:minmax(0,1fr)}
- .tracker .hero-profile-page .hero-v4-details{grid-row:auto}
- .tracker .hero-profile-page .hero-v4-groups{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:24px}
- .tracker .hero-profile-page .hero-v4-group{border-bottom:1px solid color-mix(in srgb,var(--realm-line) 42%,transparent)}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-banner::before{
+ content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--realm-accent),transparent 70%);opacity:.8;
 }
-@media(max-width:700px){
- .tracker .hero-profile-page .hero-v4{gap:12px;padding:0 0 16px}
- .tracker .hero-profile-page .hero-v4-banner{grid-template-columns:88px minmax(0,1fr);gap:12px;padding:13px}
- .tracker .hero-profile-page .hero-detail-portrait{width:88px;height:88px}
- .tracker .hero-profile-page .hero-v4-identity h1{font-size:26px}
- .tracker .hero-profile-page .hero-v4-identity .hero-detail-title{font-size:16px}
- .tracker .hero-profile-page .hero-v4-chips{gap:5px;margin-top:10px}
- .tracker .hero-profile-page .hero-v4-chips li{font-size:12px;min-height:29px;padding:3px 7px}
- .tracker .hero-profile-page .hero-v4-chips img{width:19px;height:19px}
- .tracker .hero-profile-page .hero-v4-actions{grid-column:1/-1;display:flex;align-items:stretch;gap:10px}
- .tracker .hero-profile-page .hero-v4-actions .hero-profile-actions{justify-content:flex-start}
- .tracker .hero-profile-page .hero-v4-rerun{flex-direction:row;align-items:center;padding:11px 12px}
- .tracker .hero-profile-page .hero-v4-rerun h2{font-size:18px}
- .tracker .hero-profile-page .hero-v4-body{gap:12px}
- .tracker .hero-profile-page .hero-profile-card{padding:13px}
- .tracker .hero-profile-page .hero-v4-groups{grid-template-columns:minmax(0,1fr)}
- .tracker .hero-profile-page .hero-v4-group{padding:10px 0}
- .tracker .hero-profile-page .hero-v4-group dl>div{grid-template-columns:minmax(100px,.75fr) minmax(0,1.25fr)}
- .tracker .hero-profile-page .hero-v4-group dd{font-size:14px}
- .tracker .hero-profile-page .hero-v4-group .hero-profile-origins{gap:6px}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-banner::after{
+ content:"";position:absolute;right:-52px;top:-96px;width:245px;height:245px;border:1px solid color-mix(in srgb,var(--realm-accent) 17%,transparent);
+ border-radius:50%;box-shadow:0 0 0 18px color-mix(in srgb,var(--realm-accent) 4%,transparent),0 0 0 42px color-mix(in srgb,var(--realm-accent) 3%,transparent);pointer-events:none;
 }
-@media(max-width:410px){
- .tracker .hero-profile-page .hero-v4-banner{grid-template-columns:70px minmax(0,1fr);gap:10px}
- .tracker .hero-profile-page .hero-detail-portrait{width:70px;height:70px}
- .tracker .hero-profile-page .hero-v4-identity h1{font-size:23px}
- .tracker .hero-profile-page .hero-v4-chips li{font-size:11px}
- .tracker .hero-profile-page .hero-v4-actions{display:flex;flex-direction:column;align-items:stretch}
- .tracker .hero-profile-page .hero-v4-rerun{align-items:flex-start;flex-direction:column;gap:8px}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-detail-portrait{
+ position:relative;width:100%;max-width:220px;height:auto;aspect-ratio:1;overflow:hidden;border-radius:7px;
+ border:2px solid color-mix(in srgb,var(--realm-accent) 74%,var(--realm-line));background:var(--realm-deep);
+ box-shadow:0 8px 20px rgb(0 0 0 / .35);
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-detail-portrait>img{
+ position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:center;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-detail-portrait>.portrait-marks{
+ position:absolute;inset:0;width:100%;height:100%;pointer-events:none;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-identity{position:relative;z-index:1;min-width:0}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-identity h1{
+ margin:2px 0 0;font:700 clamp(34px,4vw,54px)/1.02 FEHeroes,Georgia,serif;letter-spacing:-.025em;overflow-wrap:anywhere;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-kicker{
+ margin:0 0 8px;font-size:13px;line-height:1.35;font-weight:700;letter-spacing:.11em;text-transform:uppercase;color:var(--realm-accent);
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-identity .hero-detail-title{
+ margin:7px 0 0;font-size:clamp(17px,2vw,21px);line-height:1.35;color:color-mix(in srgb,var(--edit-text,#fff1d5) 82%,var(--realm-accent));
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-chips{
+ display:flex;flex-wrap:wrap;gap:8px;margin:19px 0 0;padding:0;list-style:none;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-chips li{
+ display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:4px 10px;border:1px solid color-mix(in srgb,var(--realm-line) 70%,transparent);
+ border-radius:5px;background:color-mix(in srgb,var(--realm-deep) 65%,transparent);font-size:14px;line-height:1.25;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-chips img{
+ width:23px;height:23px;object-fit:contain;flex:none;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-chips .hero-v4-chip-pool{
+ border-color:color-mix(in srgb,var(--realm-accent) 76%,var(--realm-line));
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-actions{
+ position:relative;z-index:1;display:flex;flex-direction:column;gap:12px;align-self:center;min-width:0;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-actions .hero-profile-actions{
+ display:flex;flex-direction:column;gap:8px;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-actions .hero-profile-actions button{
+ display:inline-flex;align-items:center;justify-content:center;gap:8px;width:100%;min-height:40px;padding:8px 12px;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-rerun{
+ display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 20px;
+ border:1px solid color-mix(in srgb,var(--realm-accent) 60%,var(--realm-line));border-left:5px solid var(--realm-accent);
+ border-radius:5px 12px 5px 12px;background:color-mix(in srgb,var(--realm-header) 82%,var(--realm-panel));
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-rerun .hero-v4-kicker{margin-bottom:4px}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-rerun h2{
+ margin:0;font:24px/1.2 FEHeroes,Georgia,serif;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-link{
+ display:inline-flex;align-items:center;gap:7px;padding:9px 12px;border:1px solid var(--realm-line);border-radius:5px;
+ color:var(--edit-text,#fff1d5);text-decoration:none;white-space:nowrap;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-link:hover{
+ border-color:var(--realm-accent);background:color-mix(in srgb,var(--realm-accent) 12%,transparent);
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-body{
+ display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);align-items:start;gap:18px;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-details{grid-row:span 2}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-profile-card{
+ min-width:0;padding:20px;border:1px solid color-mix(in srgb,var(--realm-line) 90%,transparent);border-radius:5px 14px 5px 14px;
+ background:color-mix(in srgb,var(--realm-panel) 94%,transparent);box-shadow:0 5px 16px rgb(0 0 0 / .16);
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-profile-card-heading{
+ display:flex;justify-content:space-between;align-items:center;gap:12px;margin:0 0 15px;padding:0 0 11px;
+ border-bottom:1px solid color-mix(in srgb,var(--realm-accent) 42%,var(--realm-line));
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-profile-card-heading h2{
+ margin:0;padding:0;border:0;background:none;color:var(--realm-accent);font:24px/1.2 FEHeroes,Georgia,serif;text-shadow:none;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-profile-card-heading button{
+ display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:6px 10px;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-groups{display:grid;gap:0}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-group{
+ padding:13px 0;border-bottom:1px solid color-mix(in srgb,var(--realm-line) 55%,transparent);
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-group:first-child{padding-top:0}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-group:last-child{padding-bottom:0;border-bottom:0}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-group h3{
+ margin:0 0 8px;color:var(--edit-text,#fff1d5);font:18px/1.25 FEHeroes,Georgia,serif;letter-spacing:0;text-transform:none;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-group dl{margin:0}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-group dl>div{
+ display:grid;grid-template-columns:minmax(110px,.72fr) minmax(0,1.28fr);align-items:center;gap:12px;padding:7px 0;
+ border-bottom:1px solid color-mix(in srgb,var(--realm-line) 24%,transparent);
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-group dl>div:last-child{border-bottom:0}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-group dt{
+ color:color-mix(in srgb,var(--edit-text,#fff1d5) 70%,var(--realm-accent));font-size:14px;line-height:1.45;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-group dd{
+ display:flex;align-items:center;flex-wrap:wrap;gap:7px;margin:0;min-width:0;font-size:15px;line-height:1.4;overflow-wrap:anywhere;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-group dd img{
+ width:25px;height:25px;object-fit:contain;flex:none;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-profile-origins{gap:7px 14px}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-profile-origins>span{
+ display:inline-flex;align-items:center;gap:7px;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-profile-origins img{width:30px;height:30px}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-profile-skills-card .hero-skill-group{
+ margin:0;padding:0;border:0;border-radius:0;background:none;box-shadow:none;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-profile-skills-card .hero-skill-summary{
+ display:flex;align-items:center;gap:11px;min-height:46px;padding:5px 0;font-size:16px;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-profile-skills-card .hero-skill-slot+.hero-skill-slot{
+ margin-top:3px;padding-top:5px;border-top:1px solid color-mix(in srgb,var(--realm-line) 40%,transparent);
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-profile-skills-card :is(.hero-skill-summary,.skill-empty)>img{
+ width:36px;height:36px;object-fit:contain;flex:none;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-profile-skills-card .skill-empty{
+ min-height:42px;padding:5px 0;font-size:14px;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-notes p{
+ margin:0;line-height:1.6;white-space:pre-wrap;overflow-wrap:anywhere;
+}
+html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-detail-bottom{
+ display:flex;flex-wrap:wrap;align-items:center;gap:12px;padding:2px 3px 0;margin:0;border:0;opacity:.78;
+}
+@media(max-width:980px){
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-banner{grid-template-columns:160px minmax(0,1fr)}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-detail-portrait{max-width:160px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-actions{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,.75fr);align-items:center}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-actions .hero-profile-actions{flex-direction:row;flex-wrap:wrap}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-actions .hero-profile-actions button{width:auto}
+}
+@media(max-width:740px){
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page{padding:10px 14px 30px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4{gap:13px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-banner{grid-template-columns:92px minmax(0,1fr);gap:13px;padding:14px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-detail-portrait{width:92px;height:92px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-identity h1{font-size:clamp(25px,7vw,34px)}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-kicker{font-size:11px;margin-bottom:5px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-identity .hero-detail-title{font-size:15px;margin-top:4px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-chips{grid-column:1/-1;margin-top:2px;gap:6px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-chips li{min-height:30px;padding:3px 7px;font-size:12px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-chips img{width:20px;height:20px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-actions{display:flex;flex-direction:column;align-items:stretch;gap:9px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-actions .hero-profile-actions{justify-content:flex-start}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-rerun{align-items:flex-start;padding:12px 13px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-rerun h2{font-size:20px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-body{grid-template-columns:minmax(0,1fr);gap:13px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-details{grid-row:auto}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-profile-card{padding:15px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-profile-card-heading h2{font-size:22px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-group dl>div{grid-template-columns:minmax(96px,.68fr) minmax(0,1.32fr);gap:8px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-group dd{font-size:14px}
+}
+@media(max-width:390px){
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-banner{grid-template-columns:72px minmax(0,1fr);gap:10px;padding:12px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-detail-portrait{width:72px;height:72px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-rerun{flex-direction:column;gap:8px}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page .hero-v4-group dl>div{grid-template-columns:minmax(0,1fr);gap:2px}
 }
 @media(prefers-reduced-motion:reduce){
- .tracker .hero-profile-page .hero-v4 *{scroll-behavior:auto}
+ html[data-theme][data-theme][data-theme][data-theme][data-theme][data-theme][data-theme] .tracker .hero-profile-page *{scroll-behavior:auto!important;transition:none!important}
 }

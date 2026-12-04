@@ -62,9 +62,9 @@ export default function HeroProfilePage({hero,heroes=[],loading,error,tags,onBac
    </section>}
    <div className="hero-v4-body">
     <section className="hero-profile-card hero-v4-details" aria-labelledby="hero-details-heading">
-     <header className="hero-profile-card-heading"><h2 id="hero-details-heading">Details</h2></header>
+     <header className="hero-profile-card-heading"><h2 id="hero-details-heading">Profile</h2></header>
      <div className="hero-v4-groups">
-      <div className="hero-v4-group"><h3>In game</h3><dl>
+      <div className="hero-v4-group"><h3>Release</h3><dl>
        <div><dt>Debut version</dt><dd>{hero.debut_version||'Not recorded'}</dd></div>
        <div><dt>Release date</dt><dd>{hero.release_date||'Not recorded'}</dd></div>
       </dl></div>
@@ -74,7 +74,7 @@ export default function HeroProfilePage({hero,heroes=[],loading,error,tags,onBac
        <div><dt>Movement type</dt><dd>{hero.move_type?<><img src={assetUrl('move-types/'+hero.move_type.toLowerCase()+'.webp')} alt="" width={24} height={24}/>{hero.move_type}</>:'Not assigned'}</dd></div>
        {['Legendary','Mythic','Chosen Hero'].includes(hero.category)&&<div><dt>Blessing</dt><dd>{hero.blessing?<><img src={blessingIcon(hero.category,hero.blessing,hero)} alt="" width={24} height={24}/>{hero.blessing}</>:'Not assigned'}</dd></div>}
       </dl></div>
-      <div className="hero-v4-group"><h3>Summoning</h3><dl>
+      <div className="hero-v4-group"><h3>Origin &amp; summoning</h3><dl>
        <div><dt>Game origin</dt><dd className="hero-profile-origins">{originsOf(hero).length?originsOf(hero).map(id=><span key={id}><img src={assetUrl('images/game-origins/'+originGames[id].file)} alt="" width={28} height={28}/>{originGames[id].name}</span>):'Not recorded'}</dd></div>
        <div><dt>Summon availability</dt><dd>{summonLabel(hero)}</dd></div>
       </dl></div>
